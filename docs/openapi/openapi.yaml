@@ -1,0 +1,83 @@
+openapi: 3.0.0
+info:
+  title: Retro Video Game Exchange API
+  description: REST API for managing and trading retro video games
+  version: 1.0.0
+  contact:
+    name: Albi (Andrue) daSilva
+    email: adasilva@student.neumont.edu
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Development server
+
+paths:
+# We'll fill this in as we build endpoints
+
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - name
+        - email
+        - password
+        - streetAddress
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+          writeOnly: true
+        streetAddress:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        _links:
+          type: object
+          readOnly: true
+
+    VideoGame:
+      type: object
+      required:
+        - name
+        - publisher
+        - yearPublished
+        - gamingSystem
+        - condition
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+        publisher:
+          type: string
+        yearPublished:
+          type: integer
+        gamingSystem:
+          type: string
+        condition:
+          type: string
+          enum: [mint, good, fair, poor]
+        previousOwners:
+          type: integer
+          nullable: true
+        ownerId:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        _links:
+          type: object
+          readOnly: true
